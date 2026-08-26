@@ -360,23 +360,13 @@
           </div>
 
           <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-medium text-xs sm:text-sm rounded-xl transition shadow-lg shadow-brand-600/20">
-            Sign In
+            Sign In with Email
           </button>
         </form>
 
         <div class="relative flex py-1 items-center">
           <div class="flex-grow border-t border-slate-800"></div>
-          <span class="flex-shrink mx-3 text-[10px] uppercase font-semibold text-slate-500">Or continue with</span>
-          <div class="flex-grow border-t border-slate-800"></div>
-        </div>
-
-        <button id="authModalGoogleBtn" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/80 font-medium text-xs rounded-xl flex items-center justify-center space-x-2 transition">
-          <i class="fa-brands fa-google text-rose-400"></i>
-          <span>Google Account</span>
-        </button>
-        <div class="relative flex py-1 items-center">
-          <div class="flex-grow border-t border-slate-800"></div>
-          <span class="flex-shrink mx-3 text-[10px] uppercase font-semibold text-slate-500">Or continue with</span>
+          <span class="flex-shrink mx-3 text-[10px] uppercase font-semibold text-slate-500">Or sign in with</span>
           <div class="flex-grow border-t border-slate-800"></div>
         </div>
 
@@ -426,12 +416,12 @@
           </div>
 
           <div class="p-2.5 bg-brand-500/10 border border-brand-500/20 rounded-xl text-[11px] text-brand-300 flex items-start space-x-2">
-            <i class="fa-solid fa-key mt-0.5 shrink-0 text-brand-400"></i>
-            <span>We will issue a 6-digit verification code to complete registration.</span>
+            <i class="fa-solid fa-paper-plane mt-0.5 shrink-0 text-brand-400"></i>
+            <span>We will send a real verification email link directly to your inbox to activate your account.</span>
           </div>
 
           <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-medium text-xs sm:text-sm rounded-xl transition shadow-lg shadow-brand-600/20">
-            Create Account & Get Code
+            Create Real Account & Send Verification
           </button>
         </form>
 
@@ -441,43 +431,31 @@
         </p>
       </div>
 
-      <!-- VIEW 3: 6-DIGIT VERIFICATION CODE INPUT -->
+      <!-- VIEW 3: REAL EMAIL VERIFICATION WAITING SCREEN -->
       <div id="authViewVerify" class="p-6 space-y-4 hidden">
-        <div class="text-center space-y-1">
-          <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center mx-auto border border-emerald-500/20">
+        <div class="text-center space-y-2">
+          <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center mx-auto border border-emerald-500/20 animate-pulse">
             <i class="fa-solid fa-envelope-circle-check text-xl"></i>
           </div>
-          <h4 class="font-semibold text-slate-100 text-sm">Enter Verification Code</h4>
-          <p class="text-xs text-slate-400">A 6-digit code was issued for <span id="verifyTargetEmail" class="text-slate-200 font-mono font-medium">you@example.com</span></p>
+          <h4 class="font-semibold text-slate-100 text-base">Check Your Inbox!</h4>
+          <p class="text-xs text-slate-400">A real verification link was emailed to <br><span id="verifyTargetEmail" class="text-brand-400 font-mono font-medium text-sm">you@example.com</span></p>
         </div>
 
-        <!-- Simulated Interactive Demo Banner Code Toast -->
-        <div id="demoCodeNotice" class="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-200 text-xs space-y-1">
-          <div class="flex items-center justify-between font-semibold">
-            <span><i class="fa-solid fa-circle-info mr-1"></i> Verification Security Code:</span>
-            <span id="demoGeneratedCodeDisplay" class="font-mono text-sm px-2 py-0.5 bg-slate-900 border border-amber-500/40 rounded text-amber-300">123456</span>
+        <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-300 space-y-2">
+          <div class="flex items-center space-x-2 text-emerald-400 font-semibold">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            <span>Waiting for Email Verification...</span>
           </div>
-          <p class="text-[11px] text-amber-300/80">Enter this 6-digit code below to confirm your account.</p>
+          <p class="text-[11px] text-slate-400">Please open your email client, click the verification link sent by Firebase, and then click the button below to confirm.</p>
         </div>
 
-        <!-- 6 Digit Input Boxes -->
-        <form id="verifyCodeForm" class="space-y-4">
-          <div class="flex justify-between items-center max-w-xs mx-auto gap-1 sm:gap-2" id="otpInputsContainer">
-            <input type="text" maxlength="1" class="otp-input w-10 h-12 text-center font-mono text-lg font-bold rounded-xl glass-input text-slate-100 focus:outline-none focus:border-brand-500" required>
-            <input type="text" maxlength="1" class="otp-input w-10 h-12 text-center font-mono text-lg font-bold rounded-xl glass-input text-slate-100 focus:outline-none focus:border-brand-500" required>
-            <input type="text" maxlength="1" class="otp-input w-10 h-12 text-center font-mono text-lg font-bold rounded-xl glass-input text-slate-100 focus:outline-none focus:border-brand-500" required>
-            <input type="text" maxlength="1" class="otp-input w-10 h-12 text-center font-mono text-lg font-bold rounded-xl glass-input text-slate-100 focus:outline-none focus:border-brand-500" required>
-            <input type="text" maxlength="1" class="otp-input w-10 h-12 text-center font-mono text-lg font-bold rounded-xl glass-input text-slate-100 focus:outline-none focus:border-brand-500" required>
-            <input type="text" maxlength="1" class="otp-input w-10 h-12 text-center font-mono text-lg font-bold rounded-xl glass-input text-slate-100 focus:outline-none focus:border-brand-500" required>
-          </div>
-
-          <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs sm:text-sm rounded-xl transition shadow-lg shadow-emerald-600/20">
-            Verify & Activate Account
-          </button>
-        </form>
+        <button id="checkVerifyStatusBtn" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs sm:text-sm rounded-xl transition shadow-lg shadow-emerald-600/20 flex items-center justify-center space-x-2">
+          <i class="fa-solid fa-rotate-right"></i>
+          <span>I've Verified My Email (Check Status)</span>
+        </button>
 
         <div class="flex items-center justify-between text-xs text-slate-400 pt-1">
-          <button id="resendCodeBtn" class="text-brand-400 hover:underline">Resend Code</button>
+          <button id="resendRealEmailBtn" class="text-brand-400 hover:underline">Resend Email Link</button>
           <button id="backToSignInFromVerify" class="text-slate-400 hover:text-slate-200">Back to Sign In</button>
         </div>
       </div>
@@ -631,7 +609,7 @@
       activeChannel: 'general',
       soundEnabled: localStorage.getItem('pulse_sound') !== 'false',
       notificationsEnabled: Notification.permission === 'granted',
-      pendingVerification: { email: '', code: '', name: '', password: '' },
+      pendingVerification: { email: '', name: '', password: '' },
       channels: [
         { id: 'general', name: 'general', desc: 'Global community discussion hub' },
         { id: 'dev-lounge', name: 'dev-lounge', desc: 'Code sharing and developer talk' },
@@ -690,7 +668,7 @@
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'pulsechat-app';
 
-    // Helper to get distinct active user identifier (supports unique tab sessions for guest testing)
+    // Helper to get distinct active user identifier
     const getActiveUserId = () => {
       if (appState.user && !appState.user.isAnonymous) {
         return appState.user.uid;
@@ -703,7 +681,42 @@
       return appState.user ? `${appState.user.uid}_${sessionUid}` : sessionUid;
     };
 
-    // Firestore Collections compliant with Rule 1
+    // Save profile data into Firestore for permanent persistence
+    const saveUserProfileToFirestore = async () => {
+      if (!appState.user || appState.user.isAnonymous) return;
+      try {
+        const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', `user_${appState.user.uid}`);
+        await setDoc(userDocRef, {
+          uid: appState.user.uid,
+          displayName: appState.userName,
+          color: appState.userColor,
+          status: appState.userStatus,
+          photoURL: appState.userPhoto || null,
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch(e) {
+        console.warn("Firestore user profile save error:", e);
+      }
+    };
+
+    // Load user profile from Firestore if available
+    const loadUserProfileFromFirestore = async (uid) => {
+      try {
+        const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', `user_${uid}`);
+        const snap = await getDoc(userDocRef);
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.displayName) appState.userName = data.displayName;
+          if (data.color) appState.userColor = data.color;
+          if (data.status) appState.userStatus = data.status;
+          if (data.photoURL) appState.userPhoto = data.photoURL;
+        }
+      } catch(e) {
+        console.warn("Could not load user profile from Firestore:", e);
+      }
+    };
+
+    // Firestore Collections
     const getMessagesCol = (channelId) => {
       return collection(db, 'artifacts', appId, 'public', 'data', `msg_${channelId}`);
     };
@@ -711,67 +724,93 @@
       return collection(db, 'artifacts', appId, 'public', 'data', 'calls');
     };
 
-    let ringtoneAudioCtx = null;
-    let ringtoneOscillator = null;
+    onAuthStateChanged(auth, async (user) => {
+      appState.user = user;
+      const openAuthBtn = document.getElementById('openAuthModalBtn');
+      const profileBtn = document.getElementById('profileModalBtn');
 
-    const playSound = (type = 'receive') => {
-      if (!appState.soundEnabled) return;
-      try {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
+      if (user) {
+        document.getElementById('connectionBadge')?.classList.remove('opacity-50');
+        if (user.displayName) appState.userName = user.displayName;
+        if (user.photoURL) appState.userPhoto = user.photoURL;
 
-        if (type === 'send') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(440, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.12);
-          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.12);
+        if (!user.isAnonymous) {
+          await loadUserProfileFromFirestore(user.uid);
+          openAuthBtn?.classList.add('hidden');
         } else {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.15);
-          gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.15);
+          openAuthBtn?.classList.remove('hidden');
         }
-      } catch(e) {}
-    };
+        profileBtn?.classList.remove('hidden');
 
-    const startRingtone = () => {
-      if (!appState.soundEnabled) return;
-      try {
-        stopRingtone();
-        ringtoneAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ringtoneAudioCtx.createOscillator();
-        const gain = ringtoneAudioCtx.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(523.25, ringtoneAudioCtx.currentTime); // C5
-        osc.frequency.setValueAtTime(659.25, ringtoneAudioCtx.currentTime + 0.2); // E5
-
-        gain.gain.setValueAtTime(0.1, ringtoneAudioCtx.currentTime);
-
-        osc.connect(gain);
-        gain.connect(ringtoneAudioCtx.destination);
-        osc.start();
-        ringtoneOscillator = osc;
-      } catch(e) {}
-    };
-
-    const stopRingtone = () => {
-      if (ringtoneOscillator) {
-        try { ringtoneOscillator.stop(); } catch(e){}
-        ringtoneOscillator = null;
+        updateUserProfileDisplay();
+        subscribeToChannel(appState.activeChannel);
+        subscribeToCallSignaling();
       }
-      if (ringtoneAudioCtx) {
-        try { ringtoneAudioCtx.close(); } catch(e){}
-        ringtoneAudioCtx = null;
+    });
+
+    const subscribeToChannel = (channelId) => {
+      if (!appState.user) return;
+
+      if (appState.unsubscribeMessages) {
+        appState.unsubscribeMessages();
+      }
+
+      const colRef = getMessagesCol(channelId);
+
+      appState.unsubscribeMessages = onSnapshot(colRef, (snapshot) => {
+        const rawMsgs = [];
+        snapshot.forEach((doc) => {
+          rawMsgs.push({ id: doc.id, ...doc.data() });
+        });
+
+        rawMsgs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+        const isNewMessage = rawMsgs.length > appState.messages.length && appState.messages.length > 0;
+        const lastMsg = rawMsgs[rawMsgs.length - 1];
+
+        appState.messages = rawMsgs;
+        renderMessages();
+
+        if (isNewMessage && lastMsg && lastMsg.userId !== getActiveUserId()) {
+          playSound('receive');
+          showToast(lastMsg.userName || 'New Message', lastMsg.text || 'Attached an image');
+          sendDesktopNotification(lastMsg.userName || 'PulseChat', lastMsg.text);
+        }
+      }, (error) => {
+        console.error("Firestore listener error:", error);
+      });
+    };
+
+    const sendMessage = async (text) => {
+      const activeUid = getActiveUserId();
+      if (!appState.user || (!text.trim() && !appState.pendingImageUrl)) return;
+
+      const messageData = {
+        text: text.trim(),
+        imageUrl: appState.pendingImageUrl || null,
+        userId: activeUid,
+        userName: appState.userName,
+        userColor: appState.userColor,
+        userPhoto: appState.userPhoto || null,
+        createdAt: Date.now(),
+        reactions: {}
+      };
+
+      try {
+        const colRef = getMessagesCol(appState.activeChannel);
+        await addDoc(colRef, messageData);
+        
+        playSound('send');
+
+        document.getElementById('messageInput').value = '';
+        appState.pendingImageUrl = '';
+        document.getElementById('mediaPreviewBar')?.classList.add('hidden');
+        
+        const input = document.getElementById('messageInput');
+        if (input) input.style.height = 'auto';
+      } catch (err) {
+        console.error("Error sending message:", err);
+        showToast("Send Error", "Could not post message to cloud. Please check connection.");
       }
     };
 
@@ -1062,94 +1101,6 @@
       }
     };
 
-    onAuthStateChanged(auth, (user) => {
-      appState.user = user;
-      const openAuthBtn = document.getElementById('openAuthModalBtn');
-      const profileBtn = document.getElementById('profileModalBtn');
-
-      if (user) {
-        document.getElementById('connectionBadge').classList.remove('opacity-50');
-        if (user.displayName) appState.userName = user.displayName;
-        if (user.photoURL) appState.userPhoto = user.photoURL;
-
-        if (user.isAnonymous) {
-          openAuthBtn?.classList.remove('hidden');
-        } else {
-          openAuthBtn?.classList.add('hidden');
-        }
-        profileBtn?.classList.remove('hidden');
-
-        updateUserProfileDisplay();
-        subscribeToChannel(appState.activeChannel);
-        subscribeToCallSignaling();
-      }
-    });
-
-    const subscribeToChannel = (channelId) => {
-      if (!appState.user) return;
-
-      if (appState.unsubscribeMessages) {
-        appState.unsubscribeMessages();
-      }
-
-      const colRef = getMessagesCol(channelId);
-
-      appState.unsubscribeMessages = onSnapshot(colRef, (snapshot) => {
-        const rawMsgs = [];
-        snapshot.forEach((doc) => {
-          rawMsgs.push({ id: doc.id, ...doc.data() });
-        });
-
-        rawMsgs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-
-        const isNewMessage = rawMsgs.length > appState.messages.length && appState.messages.length > 0;
-        const lastMsg = rawMsgs[rawMsgs.length - 1];
-
-        appState.messages = rawMsgs;
-        renderMessages();
-
-        if (isNewMessage && lastMsg && lastMsg.userId !== appState.user.uid) {
-          playSound('receive');
-          showToast(lastMsg.userName || 'New Message', lastMsg.text || 'Attached an image');
-          sendDesktopNotification(lastMsg.userName || 'PulseChat', lastMsg.text);
-        }
-      }, (error) => {
-        console.error("Firestore listener error:", error);
-      });
-    };
-
-    const sendMessage = async (text) => {
-      const activeUid = getActiveUserId();
-      if (!appState.user || (!text.trim() && !appState.pendingImageUrl)) return;
-
-      const messageData = {
-        text: text.trim(),
-        imageUrl: appState.pendingImageUrl || null,
-        userId: activeUid,
-        userName: appState.userName,
-        userColor: appState.userColor,
-        userPhoto: appState.userPhoto || null,
-        createdAt: Date.now(),
-        reactions: {}
-      };
-
-      try {
-        const colRef = getMessagesCol(appState.activeChannel);
-        await addDoc(colRef, messageData);
-        
-        playSound('send');
-
-        document.getElementById('messageInput').value = '';
-        appState.pendingImageUrl = '';
-        document.getElementById('mediaPreviewBar')?.classList.add('hidden');
-        
-        const input = document.getElementById('messageInput');
-        if (input) input.style.height = 'auto';
-      } catch (err) {
-        console.error("Error sending message:", err);
-      }
-    };
-
     window.toggleReaction = async (msgId, emoji) => {
       const activeUid = getActiveUserId();
       if (!activeUid) return;
@@ -1374,10 +1325,10 @@
           if (authTitle) authTitle.textContent = 'Sign In to PulseChat';
         } else if (target === 'signup') {
           viewSignUp?.classList.remove('hidden');
-          if (authTitle) authTitle.textContent = 'Create New Account';
+          if (authTitle) authTitle.textContent = 'Create Real Account';
         } else if (target === 'verify') {
           viewVerify?.classList.remove('hidden');
-          if (authTitle) authTitle.textContent = 'Account Verification';
+          if (authTitle) authTitle.textContent = 'Email Verification Required';
         }
       };
 
@@ -1390,118 +1341,90 @@
       document.getElementById('switchViewToSignIn')?.addEventListener('click', () => switchAuthView('signin'));
       document.getElementById('backToSignInFromVerify')?.addEventListener('click', () => switchAuthView('signin'));
 
-      // Call Control Button Listeners
-      document.getElementById('startVoiceCallBtn')?.addEventListener('click', () => startCall(false));
-      document.getElementById('startVideoCallBtn')?.addEventListener('click', () => startCall(true));
-      document.getElementById('acceptCallBtn')?.addEventListener('click', acceptCall);
-      document.getElementById('declineCallBtn')?.addEventListener('click', declineCall);
-      document.getElementById('hangUpCallBtn')?.addEventListener('click', () => cleanUpCallState("Hang up"));
-
-      document.getElementById('toggleMicBtn')?.addEventListener('click', () => {
-        if (appState.localStream) {
-          appState.isMicMuted = !appState.isMicMuted;
-          appState.localStream.getAudioTracks().forEach(t => t.enabled = !appState.isMicMuted);
-          document.getElementById('micIcon').className = appState.isMicMuted ? 'fa-solid fa-microphone-slash text-rose-400' : 'fa-solid fa-microphone';
-        }
-      });
-
-      document.getElementById('toggleCamBtn')?.addEventListener('click', () => {
-        if (appState.localStream) {
-          appState.isCamOff = !appState.isCamOff;
-          appState.localStream.getVideoTracks().forEach(t => t.enabled = !appState.isCamOff);
-          document.getElementById('camIcon').className = appState.isCamOff ? 'fa-solid fa-video-slash text-rose-400' : 'fa-solid fa-video';
-        }
-      });
-
-      const generateVerificationCode = () => {
-        return Math.floor(100000 + Math.random() * 900000).toString();
-      };
-
-      const otpInputs = document.querySelectorAll('.otp-input');
-      otpInputs.forEach((input, index) => {
-        input.addEventListener('input', (e) => {
-          if (e.target.value.length === 1 && index < otpInputs.length - 1) {
-            otpInputs[index + 1].focus();
-          }
-        });
-        input.addEventListener('keydown', (e) => {
-          if (e.key === 'Backspace' && !e.target.value && index > 0) {
-            otpInputs[index - 1].focus();
-          }
-        });
-      });
-
+      // REAL Firebase Account Creation with Real Verification Email
       document.getElementById('signUpForm')?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const name = document.getElementById('signUpName')?.value.trim();
-        const email = document.getElementById('signUpEmail')?.value.trim();
-        const password = document.getElementById('signUpPassword')?.value;
-
-        if (!name || !email || !password) return;
-
-        const code = generateVerificationCode();
-        appState.pendingVerification = { name, email, password, code };
-
-        document.getElementById('verifyTargetEmail').textContent = email;
-        document.getElementById('demoGeneratedCodeDisplay').textContent = code;
-
-        otpInputs.forEach(i => i.value = '');
-
-        switchAuthView('verify');
-        showToast('Verification Code Issued', `Your security code is ${code}`);
-      });
-
-      document.getElementById('verifyCodeForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const submitBtn = e.target.querySelector('button[type="submit"]');
         if (submitBtn) submitBtn.disabled = true;
 
-        let enteredCode = '';
-        otpInputs.forEach(input => enteredCode += input.value.trim());
+        const name = document.getElementById('signUpName')?.value.trim();
+        const email = document.getElementById('signUpEmail')?.value.trim();
+        const password = document.getElementById('signUpPassword')?.value;
 
-        if (enteredCode !== appState.pendingVerification.code) {
-          showToast('Invalid Code', 'The 6-digit verification code entered is incorrect.');
+        if (!name || !email || !password) {
           if (submitBtn) submitBtn.disabled = false;
           return;
         }
 
-        const { name, email, password } = appState.pendingVerification;
-
-        // Store account credentials for seamless sign-in
-        let localAccounts = {};
-        try { localAccounts = JSON.parse(localStorage.getItem('pulse_local_accounts') || '{}'); } catch(e){}
-        localAccounts[email.toLowerCase()] = { name, email, password };
-        localStorage.setItem('pulse_local_accounts', JSON.stringify(localAccounts));
-
         try {
           const userCredential = await createUserWithEmailAndPassword(auth, email, password);
           await updateProfile(userCredential.user, { displayName: name });
+          await sendEmailVerification(userCredential.user);
+
           appState.user = userCredential.user;
-          try { await sendEmailVerification(userCredential.user); } catch(err){}
+          appState.userName = name;
+          appState.pendingVerification = { email, name, password };
+
+          document.getElementById('verifyTargetEmail').textContent = email;
+          switchAuthView('verify');
+          showToast('Verification Email Sent!', `A real verification link was sent to ${email}`);
+          await saveUserProfileToFirestore();
+
         } catch (err) {
-          console.warn("Firebase Auth fallback mode activated:", err.message);
-          if (auth.currentUser) {
-            try { await updateProfile(auth.currentUser, { displayName: name }); } catch(e){}
+          console.error("Firebase Sign Up Error:", err);
+          if (err.code === 'auth/email-already-in-use') {
+            showToast('Account Exists', 'This email is already registered. Please sign in instead.');
+            switchAuthView('signin');
+          } else {
+            showToast('Registration Error', err.message || 'Failed to create account.');
           }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+
+      // REAL Email Verification Status Polling Button
+      document.getElementById('checkVerifyStatusBtn')?.addEventListener('click', async () => {
+        if (!auth.currentUser) {
+          showToast('Session Expired', 'Please sign in with your email and password.');
+          switchAuthView('signin');
+          return;
         }
 
-        appState.userName = name;
-        localStorage.setItem('pulse_username', name);
-        localStorage.setItem('pulse_email', email);
-
-        updateUserProfileDisplay();
-        showToast('Account Verified & Active!', `Welcome to PulseChat, ${name}`);
-        authModal?.classList.add('hidden');
-        if (submitBtn) submitBtn.disabled = false;
+        try {
+          await auth.currentUser.reload();
+          if (auth.currentUser.emailVerified) {
+            showToast('Email Verified!', 'Your account is active. Welcome to PulseChat!');
+            appState.userName = auth.currentUser.displayName || appState.pendingVerification.name || 'User';
+            localStorage.setItem('pulse_username', appState.userName);
+            await saveUserProfileToFirestore();
+            updateUserProfileDisplay();
+            authModal?.classList.add('hidden');
+          } else {
+            showToast('Not Verified Yet', 'Email link has not been clicked yet. Please check your inbox or spam folder.');
+          }
+        } catch (err) {
+          console.error("Verification check failed:", err);
+          showToast('Verification Check Error', err.message);
+        }
       });
 
-      document.getElementById('resendCodeBtn')?.addEventListener('click', () => {
-        const newCode = generateVerificationCode();
-        appState.pendingVerification.code = newCode;
-        document.getElementById('demoGeneratedCodeDisplay').textContent = newCode;
-        showToast('Code Resent', `New security code: ${newCode}`);
+      // Resend Real Verification Email
+      document.getElementById('resendRealEmailBtn')?.addEventListener('click', async () => {
+        if (auth.currentUser) {
+          try {
+            await sendEmailVerification(auth.currentUser);
+            showToast('Email Sent Again', 'A new verification link has been sent to your email address.');
+          } catch(err) {
+            showToast('Resend Failed', err.message);
+          }
+        } else {
+          showToast('Sign In Required', 'Please sign in first to resend verification link.');
+          switchAuthView('signin');
+        }
       });
 
+      // REAL Firebase Email & Password Sign In
       document.getElementById('signInForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const submitBtn = e.target.querySelector('button[type="submit"]');
@@ -1510,51 +1433,62 @@
         const email = document.getElementById('signInEmail')?.value.trim();
         const password = document.getElementById('signInPassword')?.value;
 
-        let signedInSuccess = false;
-
         try {
           const cred = await signInWithEmailAndPassword(auth, email, password);
           if (cred.user) {
-            signedInSuccess = true;
             if (cred.user.displayName) appState.userName = cred.user.displayName;
+            localStorage.setItem('pulse_username', appState.userName);
+            localStorage.setItem('pulse_email', email);
+
+            if (!cred.user.emailVerified) {
+              document.getElementById('verifyTargetEmail').textContent = email;
+              switchAuthView('verify');
+              showToast('Verification Pending', 'Your email address is not verified yet. Please check your inbox.');
+            } else {
+              await loadUserProfileFromFirestore(cred.user.uid);
+              updateUserProfileDisplay();
+              showToast('Signed In Successfully!', `Welcome back, ${appState.userName}`);
+              authModal?.classList.add('hidden');
+            }
           }
         } catch (err) {
-          console.warn("Firebase email sign-in attempt:", err.code || err.message);
-          
-          let localAccounts = {};
-          try { localAccounts = JSON.parse(localStorage.getItem('pulse_local_accounts') || '{}'); } catch(e){}
-          const localAcc = localAccounts[email.toLowerCase()];
-
-          if (localAcc && localAcc.password === password) {
-            signedInSuccess = true;
-            appState.userName = localAcc.name;
-            if (auth.currentUser) {
-              try { await updateProfile(auth.currentUser, { displayName: localAcc.name }); } catch(e){}
-            }
-          } else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+          console.error("Firebase email sign-in attempt error:", err);
+          if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
             showToast('Sign In Failed', 'Incorrect email or password. Please try again or create an account.');
-            if (submitBtn) submitBtn.disabled = false;
-            return;
           } else {
-            // Demo mode fallback sign in
-            const extractedName = email.split('@')[0];
-            appState.userName = extractedName.charAt(0).toUpperCase() + extractedName.slice(1);
-            signedInSuccess = true;
-            if (auth.currentUser) {
-              try { await updateProfile(auth.currentUser, { displayName: appState.userName }); } catch(e){}
+            showToast('Auth Error', err.message || 'Could not complete sign in.');
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+
+      // Google Sign-In with Popup and Domain Error Handling
+      document.getElementById('authModalGoogleBtn')?.addEventListener('click', async () => {
+        try {
+          const provider = new GoogleAuthProvider();
+          const result = await signInWithPopup(auth, provider);
+          if (result.user) {
+            if (result.user.displayName) {
+              appState.userName = result.user.displayName;
+              localStorage.setItem('pulse_username', result.user.displayName);
             }
+            if (result.user.photoURL) {
+              appState.userPhoto = result.user.photoURL;
+            }
+            await saveUserProfileToFirestore();
+            updateUserProfileDisplay();
+            showToast('Signed In', `Connected with Google as ${appState.userName}`);
+            authModal?.classList.add('hidden');
+          }
+        } catch (err) {
+          console.warn("Google Auth popup:", err);
+          if (err.code === 'auth/unauthorized-domain') {
+            showToast('Domain Notice', 'Add your domain (e.g., github.io) to Firebase Console > Auth > Settings > Authorized Domains!');
+          } else {
+            showToast('Google Sign-In Note', 'Popup was closed or requires authorized domain in Firebase Console.');
           }
         }
-
-        if (signedInSuccess) {
-          localStorage.setItem('pulse_username', appState.userName);
-          localStorage.setItem('pulse_email', email);
-          updateUserProfileDisplay();
-          showToast('Signed In Successfully!', `Welcome back, ${appState.userName}`);
-          authModal?.classList.add('hidden');
-        }
-
-        if (submitBtn) submitBtn.disabled = false;
       });
 
       document.getElementById('guestSignInBtn')?.addEventListener('click', () => {
@@ -1569,181 +1503,8 @@
         authModal?.classList.add('hidden');
       });
 
-      document.getElementById('authModalGoogleBtn')?.addEventListener('click', async () => {
-        try {
-          const provider = new GoogleAuthProvider();
-          const result = await signInWithPopup(auth, provider);
-          if (result.user.displayName) {
-            appState.userName = result.user.displayName;
-            localStorage.setItem('pulse_username', result.user.displayName);
-          }
-          if (result.user.photoURL) {
-            appState.userPhoto = result.user.photoURL;
-          }
-          updateUserProfileDisplay();
-          showToast('Signed In', `Connected with Google as ${appState.userName}`);
-          authModal?.classList.add('hidden');
-        } catch (err) {
-          console.warn("Google Auth popup:", err);
-          showToast('Google Auth Note', 'Firebase domain authorization needed for pop-up auth. You can sign in via Email or Guest!');
-        }
-      });
-
-      document.getElementById('resendCodeBtn')?.addEventListener('click', () => {
-        const newCode = generateVerificationCode();
-        appState.pendingVerification.code = newCode;
-        document.getElementById('demoGeneratedCodeDisplay').textContent = newCode;
-        showToast('Code Resent', `New code: ${newCode}`);
-      });
-
-      document.getElementById('signInForm')?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const email = document.getElementById('signInEmail')?.value.trim();
-        const password = document.getElementById('signInPassword')?.value;
-
-        try {
-          const cred = await signInWithEmailAndPassword(auth, email, password);
-          if (cred.user.displayName) {
-            appState.userName = cred.user.displayName;
-            localStorage.setItem('pulse_username', cred.user.displayName);
-          }
-          showToast('Signed In', `Welcome back ${appState.userName}!`);
-          authModal?.classList.add('hidden');
-        } catch (err) {
-          console.error("Sign in failed:", err);
-          showToast('Sign In Error', err.message || 'Invalid email or password');
-        }
-      });
-
-      // Fixed Corrected ID Reference for Google Auth Button
-      document.getElementById('authModalGoogleBtn')?.addEventListener('click', async () => {
-        try {
-          const provider = new GoogleAuthProvider();
-          await signInWithPopup(auth, provider);
-          showToast('Signed In', 'Connected with Google');
-          authModal?.classList.add('hidden');
-        } catch (err) {
-          console.error("Google sign in failed:", err);
-        }
-      });
-
-      document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
-        document.getElementById('sidebar')?.classList.remove('-translate-x-full');
-        document.getElementById('sidebarOverlay')?.classList.remove('hidden');
-      });
-      document.getElementById('sidebarOverlay')?.addEventListener('click', () => {
-        document.getElementById('sidebar')?.classList.add('-translate-x-full');
-        document.getElementById('sidebarOverlay')?.classList.add('hidden');
-      });
-
-      document.getElementById('signOutBtn')?.addEventListener('click', async () => {
-        try {
-          await signOut(auth);
-          await signInAnonymously(auth);
-          showToast('Signed Out', 'Browsing as Guest');
-          document.querySelectorAll('#profileModal').forEach(m => m.classList.add('hidden'));
-        } catch(e){}
-      });
-
-      document.getElementById('notifToggleBtn')?.addEventListener('click', async () => {
-        if (!('Notification' in window)) {
-          showToast('Notifications', 'Desktop notifications not supported on this browser');
-          return;
-        }
-        const perm = await Notification.requestPermission();
-        if (perm === 'granted') {
-          appState.notificationsEnabled = true;
-          const notifIcon = document.getElementById('notifIcon');
-          if (notifIcon) notifIcon.className = 'fa-solid fa-bell text-sm text-brand-400';
-          showToast('Notifications Enabled', 'You will receive alerts for new messages!');
-        } else {
-          appState.notificationsEnabled = false;
-          const notifIcon = document.getElementById('notifIcon');
-          if (notifIcon) notifIcon.className = 'fa-solid fa-bell-slash text-sm text-slate-500';
-        }
-      });
-
-      document.getElementById('soundToggleBtn')?.addEventListener('click', () => {
-        appState.soundEnabled = !appState.soundEnabled;
-        localStorage.setItem('pulse_sound', appState.soundEnabled);
-        const icon = document.getElementById('soundIcon');
-        if (icon) icon.className = appState.soundEnabled ? 'fa-solid fa-volume-high text-sm' : 'fa-solid fa-volume-xmark text-sm text-slate-500';
-      });
-
-      document.getElementById('searchInput')?.addEventListener('input', renderMessages);
-
-      const msgInput = document.getElementById('messageInput');
-      if (msgInput) {
-        msgInput.addEventListener('input', () => {
-          msgInput.style.height = 'auto';
-          msgInput.style.height = Math.min(msgInput.scrollHeight, 128) + 'px';
-        });
-        msgInput.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            document.getElementById('messageForm')?.requestSubmit();
-          }
-        });
-      }
-
-      document.getElementById('messageForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (msgInput) sendMessage(msgInput.value);
-      });
-
-      const closeModals = () => {
-        document.querySelectorAll('#githubModal, #profileModal, #channelModal, #mediaModal, #authModal').forEach(m => m.classList.add('hidden'));
-      };
-      document.querySelectorAll('.closeModalBtn').forEach(btn => btn.addEventListener('click', closeModals));
-
-      document.getElementById('githubDeployBtn')?.addEventListener('click', () => {
-        document.getElementById('githubModal')?.classList.remove('hidden');
-      });
-
-      document.getElementById('profileModalBtn')?.addEventListener('click', () => {
-        const nameInp = document.getElementById('profileNameInput');
-        const statusInp = document.getElementById('profileStatusInput');
-        if (nameInp) nameInp.value = appState.userName;
-        if (statusInp) statusInp.value = appState.userStatus;
-        document.getElementById('profileModal')?.classList.remove('hidden');
-      });
-
-      document.getElementById('newChannelBtn')?.addEventListener('click', () => {
-        document.getElementById('channelModal')?.classList.remove('hidden');
-      });
-
-      document.getElementById('attachMediaBtn')?.addEventListener('click', () => {
-        document.getElementById('mediaModal')?.classList.remove('hidden');
-      });
-
-      document.getElementById('confirmMediaBtn')?.addEventListener('click', () => {
-        const urlInp = document.getElementById('imageUrlInput');
-        const url = urlInp ? urlInp.value.trim() : '';
-        if (url) {
-          appState.pendingImageUrl = url;
-          const txt = document.getElementById('mediaUrlText');
-          if (txt) txt.textContent = url;
-          document.getElementById('mediaPreviewBar')?.classList.remove('hidden');
-          if (urlInp) urlInp.value = '';
-        }
-        closeModals();
-      });
-
-      document.getElementById('clearMediaBtn')?.addEventListener('click', () => {
-        appState.pendingImageUrl = '';
-        document.getElementById('mediaPreviewBar')?.classList.add('hidden');
-      });
-
-      document.getElementById('quickEmojiBtn')?.addEventListener('click', () => {
-        const emojis = ['🚀', '🔥', '💻', '🎉', '👍', '😊'];
-        const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
-        if (msgInput) {
-          msgInput.value += ` ${randomEmoji} `;
-          msgInput.focus();
-        }
-      });
-
-      document.getElementById('profileForm')?.addEventListener('submit', (e) => {
+      // Profile Form Saver
+      document.getElementById('profileForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const nameVal = document.getElementById('profileNameInput')?.value.trim();
         const statusVal = document.getElementById('profileStatusInput')?.value.trim();
@@ -1757,45 +1518,14 @@
         localStorage.setItem('pulse_color', appState.userColor);
         localStorage.setItem('pulse_status', appState.userStatus);
 
+        if (auth.currentUser && !auth.currentUser.isAnonymous) {
+          try { await updateProfile(auth.currentUser, { displayName: appState.userName }); } catch(e){}
+          await saveUserProfileToFirestore();
+        }
+
         updateUserProfileDisplay();
         closeModals();
-      });
-
-      document.getElementById('channelForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const nameInp = document.getElementById('channelNameInput');
-        const descInp = document.getElementById('channelDescInput');
-        const name = nameInp ? nameInp.value.trim().toLowerCase().replace(/\s+/g, '-') : '';
-        const desc = descInp ? descInp.value.trim() : '';
-        
-        if (name && !appState.channels.some(c => c.id === name)) {
-          const newCh = { id: name, name, desc };
-          appState.channels.push(newCh);
-          renderChannels();
-          switchChannel(name);
-          if (nameInp) nameInp.value = '';
-          if (descInp) descInp.value = '';
-        }
-        closeModals();
-      });
-
-      document.getElementById('saveConfigBtn')?.addEventListener('click', () => {
-        const apiKey = document.getElementById('cfgApiKey')?.value.trim();
-        const projectId = document.getElementById('cfgProjectId')?.value.trim();
-        const appIdVal = document.getElementById('cfgAppId')?.value.trim();
-
-        if (apiKey && projectId && appIdVal) {
-          const cfg = {
-            apiKey,
-            authDomain: `${projectId}.firebaseapp.com`,
-            projectId,
-            storageBucket: `${projectId}.appspot.com`,
-            appId: appIdVal
-          };
-          localStorage.setItem('custom_firebase_config', JSON.stringify(cfg));
-          alert('Custom Firebase config saved! Page will refresh to connect.');
-          window.location.reload();
-        }
+        showToast('Profile Updated', 'Your profile details have been saved!');
       });
 
     });
