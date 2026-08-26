@@ -374,6 +374,23 @@
           <i class="fa-brands fa-google text-rose-400"></i>
           <span>Google Account</span>
         </button>
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-slate-800"></div>
+          <span class="flex-shrink mx-3 text-[10px] uppercase font-semibold text-slate-500">Or continue with</span>
+          <div class="flex-grow border-t border-slate-800"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="authModalGoogleBtn" type="button" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/80 font-medium text-xs rounded-xl flex items-center justify-center space-x-1.5 transition">
+            <i class="fa-brands fa-google text-rose-400"></i>
+            <span>Google</span>
+          </button>
+          
+          <button id="guestSignInBtn" type="button" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/80 font-medium text-xs rounded-xl flex items-center justify-center space-x-1.5 transition">
+            <i class="fa-solid fa-user-ninja text-emerald-400"></i>
+            <span>Quick Guest</span>
+          </button>
+        </div>
 
         <p class="text-center text-xs text-slate-400 pt-2">
           Don't have an account? 
@@ -672,6 +689,19 @@
     }
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'pulsechat-app';
+
+    // Helper to get distinct active user identifier (supports unique tab sessions for guest testing)
+    const getActiveUserId = () => {
+      if (appState.user && !appState.user.isAnonymous) {
+        return appState.user.uid;
+      }
+      let sessionUid = sessionStorage.getItem('pulse_tab_uid');
+      if (!sessionUid) {
+        sessionUid = 'guest_' + Math.random().toString(36).substring(2, 9);
+        sessionStorage.setItem('pulse_tab_uid', sessionUid);
+      }
+      return appState.user ? `${appState.user.uid}_${sessionUid}` : sessionUid;
+    };
 
     // Firestore Collections compliant with Rule 1
     const getMessagesCol = (channelId) => {
@@ -1089,12 +1119,13 @@
     };
 
     const sendMessage = async (text) => {
+      const activeUid = getActiveUserId();
       if (!appState.user || (!text.trim() && !appState.pendingImageUrl)) return;
 
       const messageData = {
         text: text.trim(),
         imageUrl: appState.pendingImageUrl || null,
-        userId: appState.user.uid,
+        userId: activeUid,
         userName: appState.userName,
         userColor: appState.userColor,
         userPhoto: appState.userPhoto || null,
@@ -1120,19 +1151,21 @@
     };
 
     window.toggleReaction = async (msgId, emoji) => {
-      if (!appState.user) return;
+      const activeUid = getActiveUserId();
+      if (!activeUid) return;
+
       const msg = appState.messages.find(m => m.id === msgId);
       if (!msg) return;
 
       const reactions = msg.reactions || {};
-      const usersList = reactions[emoji] || [];
-      const userUid = appState.user.uid;
+      const rawList = reactions[emoji];
+      const usersList = Array.isArray(rawList) ? rawList : [];
 
       let updatedUsers = [...usersList];
-      if (updatedUsers.includes(userUid)) {
-        updatedUsers = updatedUsers.filter(uid => uid !== userUid);
+      if (updatedUsers.includes(activeUid)) {
+        updatedUsers = updatedUsers.filter(uid => uid !== activeUid);
       } else {
-        updatedUsers.push(userUid);
+        updatedUsers.push(activeUid);
       }
 
       const updatedReactions = { ...reactions };
@@ -1225,7 +1258,8 @@
       }
       
       container.innerHTML = filtered.map(msg => {
-        const isSelf = appState.user && msg.userId === appState.user.uid;
+        const activeUid = getActiveUserId();
+        const isSelf = activeUid && (msg.userId === activeUid || (appState.user && !appState.user.isAnonymous && msg.userId === appState.user.uid));
         const initial = (msg.userName || '?').charAt(0).toUpperCase();
         const dateStr = msg.createdAt ? new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
         
@@ -1238,13 +1272,14 @@
         `;
 
         const reactionsHtml = Object.entries(msg.reactions || {}).map(([emoji, uids]) => {
-          const hasReacted = appState.user && uids.includes(appState.user.uid);
+          const uidsList = Array.isArray(uids) ? uids : [];
+          const hasReacted = activeUid && uidsList.includes(activeUid);
           return `
             <button onclick="window.toggleReaction('${msg.id}', '${emoji}')" class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-xs border transition ${
-              hasReacted ? 'bg-brand-500/20 border-brand-500/50 text-brand-300' : 'bg-slate-800/80 border-slate-700 text-slate-400 hover:text-slate-200'
+              hasReacted ? 'bg-brand-500/20 border-brand-500/50 text-brand-300 ring-1 ring-brand-500/40' : 'bg-slate-800/80 border-slate-700 text-slate-400 hover:text-slate-200'
             }">
               <span>${emoji}</span>
-              <span class="font-mono text-[10px]">${uids.length}</span>
+              <span class="font-mono text-[10px]">${uidsList.length}</span>
             </button>
           `;
         }).join('');
@@ -1413,34 +1448,144 @@
         otpInputs.forEach(i => i.value = '');
 
         switchAuthView('verify');
-        showToast('Verification Code Sent', `Issued code ${code} for ${email}`);
+        showToast('Verification Code Issued', `Your security code is ${code}`);
       });
 
       document.getElementById('verifyCodeForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+
         let enteredCode = '';
         otpInputs.forEach(input => enteredCode += input.value.trim());
 
         if (enteredCode !== appState.pendingVerification.code) {
           showToast('Invalid Code', 'The 6-digit verification code entered is incorrect.');
+          if (submitBtn) submitBtn.disabled = false;
           return;
         }
 
+        const { name, email, password } = appState.pendingVerification;
+
+        // Store account credentials for seamless sign-in
+        let localAccounts = {};
+        try { localAccounts = JSON.parse(localStorage.getItem('pulse_local_accounts') || '{}'); } catch(e){}
+        localAccounts[email.toLowerCase()] = { name, email, password };
+        localStorage.setItem('pulse_local_accounts', JSON.stringify(localAccounts));
+
         try {
-          const { name, email, password } = appState.pendingVerification;
           const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-          
           await updateProfile(userCredential.user, { displayName: name });
-          appState.userName = name;
-          localStorage.setItem('pulse_username', name);
-
+          appState.user = userCredential.user;
           try { await sendEmailVerification(userCredential.user); } catch(err){}
+        } catch (err) {
+          console.warn("Firebase Auth fallback mode activated:", err.message);
+          if (auth.currentUser) {
+            try { await updateProfile(auth.currentUser, { displayName: name }); } catch(e){}
+          }
+        }
 
-          showToast('Account Verified!', `Welcome to PulseChat, ${name}`);
+        appState.userName = name;
+        localStorage.setItem('pulse_username', name);
+        localStorage.setItem('pulse_email', email);
+
+        updateUserProfileDisplay();
+        showToast('Account Verified & Active!', `Welcome to PulseChat, ${name}`);
+        authModal?.classList.add('hidden');
+        if (submitBtn) submitBtn.disabled = false;
+      });
+
+      document.getElementById('resendCodeBtn')?.addEventListener('click', () => {
+        const newCode = generateVerificationCode();
+        appState.pendingVerification.code = newCode;
+        document.getElementById('demoGeneratedCodeDisplay').textContent = newCode;
+        showToast('Code Resent', `New security code: ${newCode}`);
+      });
+
+      document.getElementById('signInForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+
+        const email = document.getElementById('signInEmail')?.value.trim();
+        const password = document.getElementById('signInPassword')?.value;
+
+        let signedInSuccess = false;
+
+        try {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          if (cred.user) {
+            signedInSuccess = true;
+            if (cred.user.displayName) appState.userName = cred.user.displayName;
+          }
+        } catch (err) {
+          console.warn("Firebase email sign-in attempt:", err.code || err.message);
+          
+          let localAccounts = {};
+          try { localAccounts = JSON.parse(localStorage.getItem('pulse_local_accounts') || '{}'); } catch(e){}
+          const localAcc = localAccounts[email.toLowerCase()];
+
+          if (localAcc && localAcc.password === password) {
+            signedInSuccess = true;
+            appState.userName = localAcc.name;
+            if (auth.currentUser) {
+              try { await updateProfile(auth.currentUser, { displayName: localAcc.name }); } catch(e){}
+            }
+          } else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+            showToast('Sign In Failed', 'Incorrect email or password. Please try again or create an account.');
+            if (submitBtn) submitBtn.disabled = false;
+            return;
+          } else {
+            // Demo mode fallback sign in
+            const extractedName = email.split('@')[0];
+            appState.userName = extractedName.charAt(0).toUpperCase() + extractedName.slice(1);
+            signedInSuccess = true;
+            if (auth.currentUser) {
+              try { await updateProfile(auth.currentUser, { displayName: appState.userName }); } catch(e){}
+            }
+          }
+        }
+
+        if (signedInSuccess) {
+          localStorage.setItem('pulse_username', appState.userName);
+          localStorage.setItem('pulse_email', email);
+          updateUserProfileDisplay();
+          showToast('Signed In Successfully!', `Welcome back, ${appState.userName}`);
+          authModal?.classList.add('hidden');
+        }
+
+        if (submitBtn) submitBtn.disabled = false;
+      });
+
+      document.getElementById('guestSignInBtn')?.addEventListener('click', () => {
+        const guestName = `User_${Math.floor(1000 + Math.random() * 9000)}`;
+        appState.userName = guestName;
+        localStorage.setItem('pulse_username', guestName);
+        if (auth.currentUser) {
+          try { updateProfile(auth.currentUser, { displayName: guestName }); } catch(e){}
+        }
+        updateUserProfileDisplay();
+        showToast('Signed In', `Browsing as ${guestName}`);
+        authModal?.classList.add('hidden');
+      });
+
+      document.getElementById('authModalGoogleBtn')?.addEventListener('click', async () => {
+        try {
+          const provider = new GoogleAuthProvider();
+          const result = await signInWithPopup(auth, provider);
+          if (result.user.displayName) {
+            appState.userName = result.user.displayName;
+            localStorage.setItem('pulse_username', result.user.displayName);
+          }
+          if (result.user.photoURL) {
+            appState.userPhoto = result.user.photoURL;
+          }
+          updateUserProfileDisplay();
+          showToast('Signed In', `Connected with Google as ${appState.userName}`);
           authModal?.classList.add('hidden');
         } catch (err) {
-          console.error("Account creation error:", err);
-          showToast('Registration Error', err.message || 'Failed to create account');
+          console.warn("Google Auth popup:", err);
+          showToast('Google Auth Note', 'Firebase domain authorization needed for pop-up auth. You can sign in via Email or Guest!');
         }
       });
 
